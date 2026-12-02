@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petualangan Seru Dunia Binatang - TK B</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header Navigasi Utama (Muncul setelah dari Halaman Pembuka) -->
+  <header id="top-bar" class="top-bar hidden">
+    <button class="btn-nav-home" onclick="bukaMenu('menu-1')" title="Halaman Utama">🏠 Beranda</button>
+    <div class="status-anak">
+      <span>🧒 <strong id="display-nama-anak">Sahabat Kecil</strong></span>
+      <span>⭐ <strong id="display-bintang">0</strong></span>
+    </div>
+    <div class="audio-controls">
+      <button id="btn-musik" class="btn-icon" onclick="toggleMusik()" title="Musik Latar">🎵 Musik: OFF</button>
+      <button id="btn-suara" class="btn-icon" onclick="toggleSuaraNarasi()" title="Suara Pemandu">🔊 Suara: ON</button>
+    </div>
+  </header>
+
+  <!-- Bilah Menu Cepat -->
+  <nav id="quick-nav" class="quick-nav hidden">
+    <button onclick="bukaMenu('menu-2')" class="nav-pill" data-menu="menu-2">🦁 Mengenal</button>
+    <button onclick="bukaMenu('menu-3')" class="nav-pill" data-menu="menu-3">📖 Cerita</button>
+    <button onclick="bukaMenu('menu-4')" class="nav-pill" data-menu="menu-4">🎮 Bermain</button>
+    <button onclick="bukaMenu('menu-5')" class="nav-pill" data-menu="menu-5">💖 Misi Sayang</button>
+    <button onclick="bukaMenu('menu-6')" class="nav-pill" data-menu="menu-6">🏆 Kuis Ceria</button>
+    <button onclick="bukaMenu('menu-7')" class="nav-pill" data-menu="menu-7">📊 Hasilku</button>
+    <button onclick="bukaMenu('menu-8')" class="nav-pill" data-menu="menu-8">🌈 Penutup</button>
+  </nav>
+
+  <main class="container">
+
+    <!-- ==================== MENU 1: HALAMAN PEMBUKA ==================== -->
+    <section id="menu-1" class="screen active">
+      <div class="hero-card">
+        <div class="floating-animals">
+          <span class="bounce-slow">🦁</span>
+          <span class="bounce-fast">🦋</span>
+          <span class="bounce-slow">🐬</span>
+          <span class="bounce-fast">🐰</span>
+        </div>
+        <h1 class="main-title">PETUALANGAN SERU<br>DUNIA BINATANG</h1>
+        <p class="subtitle">Media Belajar & Bermain Anak TK B (Usia 5–6 Tahun)</p>
+
+        <!-- Karakter Maskot Interaktif -->
+        <div class="mascot-box" onclick="sapaMaskot()">
+          <div class="mascot-avatar">🐵</div>
+          <div class="mascot-bubble">
+            <p id="mascot-text">"Halo teman-teman! Aku Koko si Monyet. Ketuk aku atau masukkan nama panggilanmu ya!"</p>
+            <small>🔊 Ketuk Koko untuk mendengarkan sapaan</small>
+          </div>
+        </div>
+
+        <!-- Input Nama Panggilan / Kode Anak (Tanpa Email/Data Sensitif) -->
+        <div class="input-anak-box">
+          <label for="input-nama">Siapa nama panggilan atau kode absenmu?</label>
+          <input type="text" id="input-nama" placeholder="Contoh: Bintang / TK-01" maxlength="20" />
+        </div>
+
+        <!-- Tombol Utama Menu 1 -->
+        <div class="hero-buttons">
+          <button class="btn-giant btn-green" onclick="mulaiPetualangan()">🚀 MULAI</button>
+          <button class="btn-giant btn-yellow" onclick="bukaModalPetunjuk()">❓ PETUNJUK</button>
+          <button class="btn-giant btn-blue" id="btn-musik-home" onclick="toggleMusik()">🎵 MUSIK</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MENU 2: MENGENAL BINATANG ==================== -->
+    <section id="menu-2" class="screen">
+      <div class="section-header">
+        <h2>🦁 Mengenal Berbagai Jenis Binatang</h2>
+        <p>Ketuk gambar binatang untuk melihat dan mendengar ceritanya!</p>
+      </div>
+
+      <!-- Filter Habitat -->
+      <div class="filter-tabs">
+        <button class="tab-btn active" onclick="filterBinatang('semua', this)">🌍 Semua</button>
+        <button class="tab-btn" onclick="filterBinatang('darat', this)">🌳 Binatang Darat</button>
+        <button class="tab-btn" onclick="filterBinatang('air', this)">🌊 Binatang Air</button>
+        <button class="tab-btn" onclick="filterBinatang('udara', this)">☁️ Binatang Udara</button>
+      </div>
+
+      <!-- Grid Kartu Binatang -->
+      <div id="grid-binatang" class="animal-grid"></div>
+    </section>
+
+    <!-- ==================== MENU 3: VIDEO DAN CERITA ==================== -->
+    <section id="menu-3" class="screen">
+      <div class="section-header">
+        <h2>📖 Cerita Bergambar: Rani & Kucing Kecil</h2>
+        <p>Ayo dengarkan cerita tentang menyayangi makhluk hidup ciptaan Tuhan!</p>
+      </div>
+
+      <div class="story-card">
+        <div class="story-visual" id="story-visual">🌧️🐱</div>
+        <div class="story-content">
+          <span class="story-badge" id="story-page-num">Halaman 1 dari 5</span>
+          <h3 id="story-title">Suara Mengeong di Halaman</h3>
+          <p id="story-text">Sore itu hujan turun rintik-rintik. Rani mendengar suara "Meong... meong..." di dekat teras rumah.</p>
+          <button class="btn-medium btn-purple" onclick="bacakanCerita()">🔊 Dengarkan Cerita</button>
+        </div>
+        <div class="story-nav">
+          <button class="btn-medium btn-gray" id="btn-prev-story" onclick="gantiHalamanCerita(-1)">⬅️ Sebelumnya</button>
+          <button class="btn-medium btn-green" id="btn-next-story" onclick="gantiHalamanCerita(1)">Selanjutnya ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MENU 4: PERMAINAN EDUKATIF ==================== -->
+    <section id="menu-4" class="screen">
+      <div class="section-header">
+        <h2>🎮 Permainan Edukatif Seru</h2>
+        <p>Pilih permainan yang ingin kamu mainkan hari ini!</p>
+      </div>
+
+      <!-- Pilihan 6 Jenis Permainan -->
+      <div class="game-selector">
+        <button class="game-tab active" onclick="pilihGame(1, this)">1. Tebak Nama</button>
+        <button class="game-tab" onclick="pilihGame(2, this)">2. Cocok Gambar</button>
+        <button class="game-tab" onclick="pilihGame(3, this)">3. Tempat Hidup</button>
+        <button class="game-tab" onclick="pilihGame(4, this)">4. Pilih Makanan</button>
+        <button class="game-tab" onclick="pilihGame(5, this)">5. Tebak Suara</button>
+        <button class="game-tab" onclick="pilihGame(6, this)">6. Sikap Baik</button>
+      </div>
+
+      <!-- Area Permainan Dinamis -->
+      <div id="game-arena" class="game-arena"></div>
+    </section>
+
+    <!-- ==================== MENU 5: MISI MENYAYANGI BINATANG ==================== -->
+    <section id="menu-5" class="screen">
+      <div class="section-header">
+        <h2>💖 Misi Menyayangi Binatang</h2>
+        <p>Bantu teman-teman binatang kita agar sehat, bersih, dan bahagia!</p>
+      </div>
+
+      <div class="mission-box" id="mission-container"></div>
+    </section>
+
+    <!-- ==================== MENU 6: KUIS CERIA (10 SOAL) ==================== -->
+    <section id="menu-6" class="screen">
+      <div class="section-header">
+        <h2>🏆 Kuis Ceria Dunia Binatang</h2>
+        <p>Jawab 10 pertanyaan seru dengan gambar dan suara!</p>
+      </div>
+
+      <div class="quiz-box" id="quiz-container"></div>
+    </section>
+
+    <!-- ==================== MENU 7: HASIL BELAJAR & INTEGRASI GOOGLE ==================== -->
+    <section id="menu-7" class="screen">
+      <div class="section-header">
+        <h2>📊 Hasil Belajarku Hari Ini</h2>
+        <p>Wah, hebat sekali! Lihat bintang dan pencapaianmu di sini.</p>
+      </div>
+
+      <div class="report-card">
+        <div class="report-summary">
+          <div class="stat-pill">
+            <span>🧒 Nama / Kode Anak</span>
+            <strong id="rep-nama">-</strong>
+          </div>
+          <div class="stat-pill">
+            <span>✅ Jawaban Benar Kuis</span>
+            <strong id="rep-benar">0 / 10</strong>
+          </div>
+          <div class="stat-pill">
+            <span>⭐ Total Bintang</span>
+            <strong id="rep-bintang">0 Bintang</strong>
+          </div>
+        </div>
+
+        <div class="report-detail">
+          <h3>🎯 Aktivitas yang Sudah Diselesaikan:</h3>
+          <ul id="rep-aktivitas" class="activity-list">
+            <li>Belum ada aktivitas tercatat. Ayo mulai bermain!</li>
+          </ul>
+
+          <h3>🌟 Catatan Perkembangan Anak:</h3>
+          <p id="rep-catatan" class="dev-note">Ananda menunjukkan rasa ingin tahu yang luar biasa dalam mengenal binatang ciptaan Tuhan.</p>
+
+          <!-- Kolom Catatan Tambahan Khusus Guru -->
+          <div class="teacher-note-box">
+            <label for="catatan-guru">📝 Catatan Pengamatan Guru (Opsional):</label>
+            <textarea id="catatan-guru" rows="2" placeholder="Tuliskan catatan perkembangan anak di kelas..."></textarea>
+          </div>
+        </div>
+
+        <!-- Status Koneksi & Penyimpanan -->
+        <div id="sync-status" class="sync-banner">Siap menyimpan hasil belajar.</div>
+
+        <!-- 4 Tombol Integrasi Google Wajib -->
+        <div class="google-actions">
+          <button class="btn-giant btn-green" onclick="simpanHasilKeGoogle()">💾 SIMPAN HASIL</button>
+          <button class="btn-giant btn-blue" onclick="lihatLaporanLokal()">📋 LIHAT LAPORAN</button>
+          <button class="btn-giant btn-yellow" onclick="bukaGoogleSpreadsheet()">📊 BUKA GOOGLE SPREADSHEET</button>
+          <button class="btn-giant btn-purple" onclick="bukaGoogleDocs()">📄 BUKA GOOGLE DOCS</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MENU 8: PENUTUP ==================== -->
+    <section id="menu-8" class="screen">
+      <div class="closing-card">
+        <div class="closing-animals">🐶 🐱 🐰 🐦 🐢 🦋</div>
+        <h2>Terima Kasih Sudah Belajar & Bermain!</h2>
+        <div class="pledge-box">
+          <p class="pledge-text">
+            "Aku sayang binatang. Aku tidak menyakiti binatang. Aku menjaga dan merawat semua makhluk hidup."
+          </p>
+          <button class="btn-medium btn-purple" onclick="bacakanIkrar()">🔊 Dengarkan Ikrar</button>
+        </div>
+        <div class="closing-actions">
+          <button class="btn-giant btn-green" onclick="bukaMenu('menu-7')">📊 Simpan & Lihat Hasil</button>
+          <button class="btn-giant btn-yellow" onclick="ulangiDariAwal()">🔄 Main Lagi</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL DETAIL BINATANG (MENU 2) -->
+  <div id="modal-binatang" class="modal hidden">
+    <div class="modal-content">
+      <button class="btn-close" onclick="tutupModal('modal-binatang')">✖</button>
+      <div id="detail-emoji" class="detail-emoji">🐱</div>
+      <h2 id="detail-nama">Kucing</h2>
+      <span id="detail-habitat-badge" class="badge-habitat">Binatang Darat</span>
+      
+      <div class="detail-grid">
+        <div class="detail-item"><strong>🏡 Tempat Hidup:</strong> <span id="detail-tempat"></span></div>
+        <div class="detail-item"><strong>🍽️ Makanan:</strong> <span id="detail-makanan"></span></div>
+        <div class="detail-item"><strong>👀 Ciri-ciri:</strong> <span id="detail-ciri"></span></div>
+        <div class="detail-item"><strong>💖 Cara Menyayangi:</strong> <span id="detail-sayang"></span></div>
+      </div>
+
+      <div class="modal-buttons">
+        <button class="btn-medium btn-yellow" onclick="bunyikanSuaraBinatangModal()">🔊 Suara Binatang</button>
+        <button class="btn-medium btn-blue" onclick="bacakanInfoBinatangModal()">🗣️ Bacakan Info</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PETUNJUK (MENU 1) -->
+  <div id="modal-petunjuk" class="modal hidden">
+    <div class="modal-content">
+      <button class="btn-close" onclick="tutupModal('modal-petunjuk')">✖</button>
+      <h2>❓ Petunjuk Penggunaan</h2>
+      <ol class="guide-list">
+        <li>Tuliskan <strong>nama panggilan</strong> atau <strong>kode anak</strong> di kotak depan.</li>
+        <li>Tekan tombol hijau <strong>MULAI</strong> untuk berpetualang.</li>
+        <li>Ketuk ikon <strong>🔊 Suara</strong> jika ingin mendengarkan penjelasan cerita dan soal.</li>
+        <li>Kumpulkan banyak <strong>⭐ Bintang</strong> dari permainan, misi menyayangi binatang, dan kuis ceria!</li>
+        <li>Di menu <strong>Hasilku</strong>, guru dapat menekan <strong>SIMPAN HASIL</strong> untuk mengirim nilai otomatis ke Google Spreadsheet & Google Docs.</li>
+      </ol>
+      <button class="btn-medium btn-green" onclick="tutupModal('modal-petunjuk')">👍 Mengerti!</button>
+    </div>
+  </div>
+
+  <!-- MODAL LAPORAN REKAP LOKAL (TOMBOL LIHAT LAPORAN) -->
+  <div id="modal-laporan" class="modal hidden">
+    <div class="modal-content modal-wide">
+      <button class="btn-close" onclick="tutupModal('modal-laporan')">✖</button>
+      <h2>📋 Rekap Laporan Belajar Siswa</h2>
+      <div id="isi-modal-laporan" class="laporan-table-wrap"></div>
+      <button class="btn-medium btn-blue" onclick="kirimAntreanOffline()">🔄 Sinkronkan Data Tertunda</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
